@@ -26,10 +26,15 @@ Ruida counters at acquisition, used as the tube-hour baseline.
 | Total powered-on time | 487:22 | Power on, including idle |
 | Job count | 1,335 | Average ~8 min per job |
 
-- Prior use: mostly ~18% power.
 - Rated tube life: ~2,000 h (conservative Monport figure). Under 10% used.
 - Tube sealed ~early 2024. Glass tubes lose gas slowly with age, whether or not they're used.
 - Coolant spec: 60-70°F (16-21°C).
+
+## History (per previous owner)
+
+- Used mostly for stencil work, at around 18% power.
+- Cooled with a water bucket. Ice was added when the water reached about 85°F.
+- Came with a filter box for 10" square flat filter elements.
 
 ## Controller settings
 
