@@ -43,7 +43,6 @@ Endstops:
 - **Send, not Start.** Send uploads the job to the SD card over serial and runs it locally, so a USB drop can't kill the job. This works with `msd_disable true`.
   - List files: `ls /sd`
   - Run: `play /sd/<file>.gc`, or LightBurn's File List
-- The origin at 30,30 is set manually.
 
 ## Known issue: USB disconnects mid-job
 

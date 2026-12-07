@@ -17,19 +17,19 @@
 
 ## Condition at acquisition
 
-Ruida counters when I got it. These are the baseline for tube hours.
+Ruida counters at acquisition, used as the tube-hour baseline.
 
 | Counter | Value | Meaning |
 |---------|-------|---------|
 | Total laser-on time | **158:48** | Tube firing time |
 | Total job processing | 176:31 | Laser-on time plus travel during jobs |
 | Total powered-on time | 487:22 | Power on, including idle |
-| Job count | 1,335 | Mostly stencil work, about 8 min per job |
+| Job count | 1,335 | Average ~8 min per job |
 
-- The tube was run mostly around 18% power.
-- Tube life: Monport's figures range from ~2,000 h to ~12,000 h. Even at the low end, under 10% is used.
-- The tube has been sealed since about early 2024. Glass tubes lose gas slowly with age, whether or not they're used.
-- Previous cooling was a bucket, with ice added at about 85°F. Monport specifies 60-70°F (16-21°C).
+- Prior use: mostly ~18% power.
+- Rated tube life: ~2,000 h (conservative Monport figure). Under 10% used.
+- Tube sealed ~early 2024. Glass tubes lose gas slowly with age, whether or not they're used.
+- Coolant spec: 60-70°F (16-21°C).
 
 ## Controller settings
 
@@ -54,20 +54,20 @@ See [settings.md](settings.md).
 In rough priority order:
 
 1. **mA meter** in the tube return line. Find the power % that gives ~20 mA and cap Laser 1 max power there.
-2. **Chiller.** CW-5200 for the 60W tube. A CW-6000-class unit if the SL400 happens.
+2. **Chiller.** CW-5200 for the 60W tube, or a CW-6000-class unit to also cover the SL400.
 3. **Exhaust.** See [exhaust/](../exhaust/).
 4. **Air assist.** Compressor plus a 24V solenoid on the Ruida air output, with "Enable air-assist output" turned on.
 5. **Optics.** A quality ZnSe lens (II-VI/Coherent or CVD-grade), a second focal length (~1.5" for engraving, ~2.5-4" for thick cuts), and Mo or gold-coated Si mirrors. Measure lens diameter and mirror sizes first.
 6. **LightBurn camera** in the lid. USB to the PC; the Ruida doesn't pass video.
 7. **Water monitoring.** Temperature and flow probes on the water-protect input and in Home Assistant.
 8. **Automatic exhaust and air.** Fan and compressor start with each job.
-9. **Rotary**, if needed.
+9. **Rotary.**
 10. **Bed.** Pin or knife-blade bed to reduce flashback.
 11. **Fire detection.** Heat or flame sensor that alarms or trips a protect input.
 
 ## Firmware
 
-I'm staying on V8.00.71 unless a specific bug needs a fix.
+Current: V8.00.71. No update planned.
 
 - Flash with RDWorks (`.rdf`), not LightBurn. The panel (HMI) firmware is updated separately.
 - Get the file from Monport support. They may have customized the autofocus/Z configuration.
@@ -81,7 +81,7 @@ I'm staying on V8.00.71 unless a specific bug needs a fix.
 
 ## Future: Coherent SL400 RF source
 
-Planned replacement for the glass tube when it wears out.
+Planned replacement for the glass tube when it wears out. I can acquire SL400 units.
 
 - Coherent SL400 RF-excited CO2 slab laser, with power supply and RF amps. Nominally 60-80W, ~150W at best. Water-cooled, PL-259 RF connectors.
 - The beam is astigmatic and needs correction to be round:

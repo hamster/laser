@@ -1,25 +1,25 @@
-# Monport Ruida settings notes
+# Ruida settings
 
-Notes from the factory configuration as backed up from LightBurn (Edit → Machine Settings → Save). The `.lbset` file itself should go in `backups/` (TODO).
+Factory configuration, from the LightBurn backup (Edit → Machine Settings → Save). The `.lbset` file goes in `backups/` (TODO).
 
-A `.lbset` file doesn't capture everything. The panel's IP settings and some vendor-only autofocus parameters aren't in it, so photograph those screens on the panel.
+The `.lbset` doesn't include the panel IP settings or some vendor-only autofocus parameters. Those are recorded from the panel separately.
 
-## Worth changing
+## Planned changes
 
 | Setting | Current | Plan |
 |---------|---------|------|
-| Laser 1 max power | 98% | Effectively uncapped. Once the mA meter is in, find the % that gives ~20 mA and cap it there, so no LightBurn layer can overdrive the tube. |
-| Enable air-assist output | Off | Turn on when the compressor and solenoid are wired to the Ruida air output, so per-layer air in LightBurn actually switches. |
+| Laser 1 max power | 98% | Cap at the % that gives ~20 mA, measured with the mA meter. |
+| Enable air-assist output | Off | Enable once the air solenoid is wired to the Ruida air output (per-layer air control). |
 
-## Fine as is
+## Current values
 
 | Setting | Current | Notes |
 |---------|---------|-------|
-| Laser 1 frequency | 100,000 Hz | PWM to the PSU. The common Ruida default is 20 kHz. Only try 20 kHz, changing nothing else, if faint grayscale engraving comes out uneven. |
-| Laser 2 | Enabled, no tube | Harmless while Multi-Tube Enable is off. Could be used for the SL400. |
+| Laser 1 frequency | 100,000 Hz | PWM to the PSU. Ruida default is 20 kHz; fall back to that if low-power grayscale is uneven. |
+| Laser 2 | Enabled, no tube | Multi-Tube Enable is off. Candidate channel for the SL400. |
 | Pre-ignition | 5 kHz / 0.5% | RF tickle. Ignored while Tube Type = Glass Tube. |
-| Water protect | Enabled | Leave on. |
-| Door protect | Enabled | Leave on. |
+| Water protect | Enabled | |
+| Door protect | Enabled | |
 
 ## Axes
 
@@ -27,5 +27,5 @@ A `.lbset` file doesn't capture everything. The panel's IP settings and some ven
 |------|-------|
 | X | 12.74 µm step length, 7000 mm/s² accel (lighter gantry) |
 | Y | 25.43 µm step length, 2000 mm/s² accel |
-| Z | 150 mm travel, 13.5 mm home offset, 4 mm/s max speed. An odd Z reading on the panel should clear after homing or autofocus. |
+| Z | 150 mm travel, 13.5 mm home offset, 4 mm/s max speed |
 | U | Placeholder values. Rotary disabled. |
